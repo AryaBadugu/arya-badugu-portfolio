@@ -49,11 +49,13 @@ function architecture() {
 }
 
 function cursor() {
+  const raw = 'M28 143 L40 123 49 137 57 110 65 119 78 91 88 103 99 78 111 91 123 61 135 81 146 53 158 70 170 51 184 72 195 56 206 80 218 60 233 86 244 76 257 98 269 78 281 99 294 84 306 111 319 94 330 115 343 93 354 111 367 84 379 97 391 71 402 89 415 61 426 77 438 52 448 69 460 47 472 56';
+  const smooth = 'M28 143 C80 110 120 60 165 61 S233 90 280 94 S331 112 369 89 S425 65 472 54';
   return '<svg class="diagram project-diagram cursor-diagram" viewBox="0 0 500 210" aria-hidden="true">' +
     '<path class="plot-grid" d="M25 35H475M25 75H475M25 115H475M25 155H475M65 20V170M145 20V170M225 20V170M305 20V170M385 20V170M465 20V170"/>' +
-    '<path class="raw-path" d="M28 143 L40 123 49 137 57 110 65 119 78 91 88 103 99 78 111 91 123 61 135 81 146 53 158 70 170 51 184 72 195 56 206 80 218 60 233 86 244 76 257 98 269 78 281 99 294 84 306 111 319 94 330 115 343 93 354 111 367 84 379 97 391 71 402 89 415 61 426 77 438 52 448 69 460 47 472 56"/>' +
-    '<path class="smooth-path" d="M28 143 C80 110 120 60 165 61 S233 90 280 94 S331 112 369 89 S425 65 472 54"/>' +
-    '<circle class="plot-point" cx="369" cy="89" r="5"/>' +
+    '<path class="raw-path" d="' + raw + '"/><path class="smooth-path" d="' + smooth + '"/>' +
+    '<circle class="raw-point flow-particle" r="4"><animateMotion dur="4s" repeatCount="indefinite" path="' + raw + '"/></circle>' +
+    '<circle class="plot-point flow-particle" r="5"><animateMotion dur="4s" repeatCount="indefinite" path="' + smooth + '"/></circle>' +
     '<g class="diagram-small"><path class="raw-path" d="M35 190h20"/><text x="64" y="194">Raw</text><path class="smooth-path" d="M125 190h20"/><text x="154" y="194">Smoothed</text></g></svg>';
 }
 
