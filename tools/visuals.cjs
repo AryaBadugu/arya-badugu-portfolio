@@ -17,7 +17,7 @@ function node(x, y, label, icon, size = 48) {
 }
 
 function motion(path, duration, delay) {
-  return '<circle class="flow-particle" r="3.5"><animateMotion dur="' + duration + 's" begin="' + delay + 's" repeatCount="indefinite" path="' + path + '"/></circle>';
+  return '<circle class="flow-particle" r="3.5"><animateMotion dur="' + duration + 's" begin="indefinite" data-delay="' + delay + '" repeatCount="indefinite" path="' + path + '"/></circle>';
 }
 
 function hero() {
@@ -54,8 +54,8 @@ function cursor() {
   return '<svg class="diagram project-diagram cursor-diagram" viewBox="0 0 500 210" aria-hidden="true">' +
     '<path class="plot-grid" d="M25 35H475M25 75H475M25 115H475M25 155H475M65 20V170M145 20V170M225 20V170M305 20V170M385 20V170M465 20V170"/>' +
     '<path class="raw-path" d="' + raw + '"/><path class="smooth-path" d="' + smooth + '"/>' +
-    '<circle class="raw-point flow-particle" r="4"><animateMotion dur="4s" repeatCount="indefinite" path="' + raw + '"/></circle>' +
-    '<circle class="plot-point flow-particle" r="5"><animateMotion dur="4s" repeatCount="indefinite" path="' + smooth + '"/></circle>' +
+    '<circle class="raw-point flow-particle" r="4"><animateMotion dur="4s" begin="indefinite" repeatCount="indefinite" path="' + raw + '"/></circle>' +
+    '<circle class="plot-point flow-particle" r="5"><animateMotion dur="4s" begin="indefinite" repeatCount="indefinite" path="' + smooth + '"/></circle>' +
     '<g class="diagram-small"><path class="raw-path" d="M35 190h20"/><text x="64" y="194">Raw</text><path class="smooth-path" d="M125 190h20"/><text x="154" y="194">Smoothed</text></g></svg>';
 }
 

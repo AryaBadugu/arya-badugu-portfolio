@@ -48,7 +48,7 @@ function featured(p, index) {
     (p.demo ? external(p.demo, 'Live demo ' + icon('external'), 'text-link') : '') + '</div></div></article>';
 }
 function card(p, index) {
-  return '<article class="project-card" data-project data-category="' + e(p.category) + '" data-skills="' + skillData(p.stack) + '">' +
+  return '<article class="project-card" data-project data-project-id="' + e(p.id) + '" data-category="' + e(p.category) + '" data-skills="' + skillData(p.stack) + '">' +
     '<div class="card-top"><span class="category">' + e(p.category) + '</span><span class="card-number">0' + (index + 1) + '</span></div>' +
     '<h3>' + e(p.name) + '</h3><p class="card-subtitle">' + e(p.subtitle) + '</p>' +
     '<div class="chips card-chips">' + chips(p.stack.filter(s => s !== 'Python')) + '</div>' +
@@ -72,6 +72,7 @@ function page() {
   return [
     '<!doctype html>', '<html lang="en" data-theme="dark">', '<head>',
     '<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">',
+    '<script>(function(){var t;try{t=localStorage.getItem("portfolio-theme")}catch(e){}if(t!=="light"&&t!=="dark"){t=window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"}document.documentElement.dataset.theme=t})()</script>',
     '<title>' + e(p.name) + ' | AI &amp; Data Science Portfolio</title>',
     '<meta name="description" content="Arya Badugu’s portfolio of machine learning, data pipelines and agentic AI projects.">',
     '<meta name="theme-color" content="#101713">',
@@ -92,7 +93,7 @@ function page() {
     '<header class="site-header"><div class="header-inner wrap">',
     '<a class="brand" href="#top" aria-label="' + e(p.name) + ', home"><span class="brand-mark">' + e(p.initials) + '</span><span class="brand-name">' + e(p.name) + '</span></a>',
     '<nav class="site-nav" id="site-nav" aria-label="Main navigation">' + nav() + '</nav>',
-    '<div class="header-actions"><button class="icon-button theme-toggle" type="button" aria-label="Switch to light theme" title="Switch theme">' + icon('sun') + '</button>',
+    '<div class="header-actions"><button class="icon-button theme-toggle" type="button" aria-label="Switch to light theme" title="Switch theme"><span class="theme-sun">' + icon('sun') + '</span><span class="theme-moon">' + icon('moon') + '</span></button>',
     resume(icon('download') + ' Resume', 'button button-outline header-resume'),
     '<button class="icon-button menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">' + icon('menu') + '</button></div>',
     '</div></header>',

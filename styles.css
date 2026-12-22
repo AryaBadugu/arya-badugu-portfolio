@@ -205,6 +205,9 @@ h1, h2, .featured-copy h3, .project-card h3 { font-family: var(--serif); font-we
 .button-primary:hover { opacity: 0.9; }
 .icon-button { width: 42px; height: 42px; padding: 0; }
 .icon-button .icon { width: 19px; height: 19px; }
+.theme-toggle span { display: inline-flex; }
+.theme-moon, [data-theme="light"] .theme-sun { display: none !important; }
+[data-theme="light"] .theme-moon { display: inline-flex !important; }
 .is-disabled { color: var(--subtle); cursor: default; }
 .menu-toggle { display: none; }
 html:not(.js-ready) .theme-toggle { display: none; }
@@ -212,10 +215,12 @@ html:not(.js-ready) .theme-toggle { display: none; }
 .hero { padding-top: clamp(3.5rem, 6.2vw, 5.5rem); }
 .hero-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.13fr) minmax(0, 0.87fr);
+  grid-template-columns: repeat(12, minmax(0, 1fr));
   align-items: center;
-  gap: clamp(2rem, 4vw, 4rem);
+  gap: clamp(0.75rem, 1.1vw, 1rem);
 }
+.hero-copy { grid-column: span 7; }
+.hero-art { grid-column: span 5; margin-left: clamp(1rem, 2vw, 2rem); }
 .hero-copy > * { animation: enter 560ms both; }
 .hero-copy > :nth-child(2) { animation-delay: 60ms; }
 .hero-copy > :nth-child(3) { animation-delay: 110ms; }
@@ -295,7 +300,8 @@ html:not(.js-ready) .theme-toggle { display: none; }
 .diagram-icon { stroke: var(--accent); }
 .diagram-label { fill: var(--ink); font: 600 15px var(--sans); }
 .diagram-small { fill: var(--muted); font: 500 12px var(--sans); }
-.flow-particle, .plot-point { fill: var(--accent); }
+.flow-particle { display: none; fill: var(--accent); }
+.motion-ready .flow-particle { display: block; }
 .raw-point { fill: var(--raw); }
 .stats-strip {
   display: grid;
@@ -513,6 +519,8 @@ button.skill-chip:hover, button.skill-chip[aria-pressed="true"] { color: var(--a
 .dialog-content p { color: var(--muted); margin-bottom: 1rem; }
 .dialog-content .chips { margin-bottom: 1rem; }
 .js-ready .project-fallback { width: auto; }
+.js-ready .project-card { cursor: pointer; }
+body.dialog-open { overflow: hidden; }
 .reveal-pending { opacity: 0; transform: translateY(14px); }
 .reveal-visible { opacity: 1; transform: translateY(0); transition: transform 400ms ease, opacity 400ms ease; }
 .not-found { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 1rem; }
@@ -520,7 +528,7 @@ button.skill-chip:hover, button.skill-chip[aria-pressed="true"] { color: var(--a
 
 @media (max-width: 1120px) {
   .brand-name { display: none; }
-  .hero-grid { gap: 1.75rem; }
+  .hero-art { margin-left: 0.75rem; }
   .hero-actions { gap: 0.35rem; }
   .hero-actions .button { font-size: 0.8rem; padding-inline: 0.6rem; }
   .stat { flex-direction: column; gap: 0.25rem; }
@@ -528,6 +536,7 @@ button.skill-chip:hover, button.skill-chip[aria-pressed="true"] { color: var(--a
 }
 @media (max-width: 900px) {
   .hero-grid { grid-template-columns: 1fr; gap: 2rem; }
+  .hero-copy, .hero-art { grid-column: 1 / -1; margin-left: 0; }
   .hero h1 { font-size: clamp(4.2rem, 10vw, 6rem); }
   .hero-actions .button { font-size: 0.9rem; padding-inline: 0.95rem; }
   .hero-actions { gap: 0.5rem; }
@@ -582,6 +591,6 @@ button.skill-chip:hover, button.skill-chip[aria-pressed="true"] { color: var(--a
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0ms !important; transition-duration: 0.01ms !important; }
-  .flow-particle { display: none; }
+  .motion-ready .flow-particle { display: none; }
   .reveal-pending { opacity: 1; transform: none; }
 }
