@@ -1,0 +1,124 @@
+/* Edit the portfolio content here, then run: node tools/sync-content.cjs */
+globalThis.PORTFOLIO_CONTENT = {
+  person: {
+    name: 'Arya Badugu',
+    initials: 'AB',
+    eyebrow: 'AI & Data Science student',
+    tagline: 'ML, data pipelines and agentic AI',
+    pitch: 'I build data-driven systems that turn complex signals into useful decisions.',
+    location: 'Navi Mumbai, India',
+    education: 'B.E. AI & Data Science, SIES Graduate School of Technology, 2024–2028',
+    cgpa: '9.18',
+    about: 'I’m an AI & Data Science student at SIES Graduate School of Technology in Navi Mumbai, India. I’m pursuing a B.E. from 2024 to 2028 with a CGPA of 9.18. My work spans machine learning, data pipelines and agentic AI.',
+    github: 'https://github.com/AryaBadugu',
+    // TODO: Add the contact email and LinkedIn profile URL when available.
+    email: '',
+    linkedin: '',
+    resume: 'assets/Arya_Badugu_Resume.pdf',
+    canonical: 'https://aryabadugu.github.io/'
+  },
+  stats: [
+    { value: '9.18', label: 'CGPA' },
+    { value: '41', label: 'GrantScout tests' },
+    { value: '60%+', label: 'Less cursor jitter' },
+    { value: '2', label: 'Internships' }
+  ],
+  // TODO: Replace each GitHub profile link with a verified project repository URL.
+  featured: [
+    {
+      id: 'nexusguard', name: 'NexusGuard', kind: 'architecture',
+      category: 'Data', subtitle: 'Real-time fraud detection pipeline',
+      problem: 'Continuous transaction streams need a consistent way to score potential fraud.',
+      built: 'A streaming pipeline with rules, Random Forest, XGBoost and LSTM scoring. A replay harness evaluates synthetic data.',
+      result: 'Precision, recall and F1 reporting, backed by 40+ pytest tests.',
+      stack: ['NiFi', 'Kafka', 'RabbitMQ', 'MongoDB', 'FastAPI', 'Docker', 'React', 'scikit-learn', 'XGBoost', 'PyTorch', 'Python', 'Random Forest', 'LSTM'],
+      url: 'https://github.com/AryaBadugu'
+    },
+    {
+      id: 'neurocursor', name: 'NeuroCursor', kind: 'cursor',
+      category: 'ML', subtitle: 'Webcam-based eye-controlled mouse',
+      problem: 'People with paralysis can need a hands-free way to control a computer.',
+      built: 'A webcam-only mouse with 25-point RBF Thin Plate Spline calibration, a 6-state Kalman filter and EAR blink detection.',
+      result: 'Cursor jitter reduced by over 60% at 30 fps.',
+      stack: ['OpenCV', 'MediaPipe FaceMesh', 'SciPy', 'PyAutoGUI', 'Python'],
+      url: 'https://github.com/AryaBadugu'
+    },
+    {
+      id: 'grantscout', name: 'GrantScout', kind: 'grants',
+      category: 'GenAI', subtitle: 'Agentic RAG for Indian startup grants',
+      problem: 'Indian startups need to find government grants that match their eligibility and needs.',
+      built: 'An agentic RAG app that processes grant documents and uses hybrid matching to recommend relevant opportunities.',
+      result: '41 passing automated tests.',
+      stack: ['IBM Granite 4', 'watsonx.ai', 'Docling', 'ChromaDB', 'Pydantic', 'Streamlit', 'Python', 'RAG'],
+      url: 'https://github.com/AryaBadugu', demo: 'https://grant-scout.streamlit.app'
+    }
+  ],
+  projects: [
+    {
+      id: 'quakespark', name: 'QuakeSpark', category: 'Data',
+      subtitle: 'Earthquake data analysis with PySpark',
+      description: 'Analyzed about 10,000 live USGS earthquake records with PySpark, tuned shuffle partitions from 200 to 4 and exposed a Flask API.',
+      stack: ['PySpark', 'Flask', 'Python'], url: 'https://github.com/AryaBadugu'
+    },
+    {
+      id: 'regwatchx', name: 'RegWatchX', category: 'GenAI',
+      subtitle: 'Tax compliance for micro-enterprises',
+      description: 'A 7-agent tax-compliance pipeline built for OMNIKON National Hackathon 2026.',
+      stack: ['Flask', 'Groq', 'Python'], url: 'https://github.com/AryaBadugu'
+    },
+    {
+      id: 'regwatch', name: 'RegWatch', category: 'GenAI',
+      subtitle: 'RBI compliance with three agents',
+      description: 'A 3-agent RBI compliance system. I built the Parser Agent using Groq, LangChain and Streamlit.',
+      stack: ['Groq', 'LangChain', 'Streamlit', 'Python'], url: 'https://github.com/AryaBadugu'
+    },
+    {
+      id: 'researchcompass', name: 'ResearchCompass', category: 'GenAI',
+      subtitle: 'Multi-agent research pipeline',
+      description: 'A multi-agent research pipeline using Gemini 2.5 Flash, MCP and arXiv tools.',
+      stack: ['Gemini 2.5 Flash', 'MCP', 'arXiv'], url: 'https://github.com/AryaBadugu'
+    },
+    {
+      id: 'careercompass', name: 'CareerCompass AI', category: 'GenAI',
+      subtitle: 'Reasoning agent on Azure',
+      description: 'A reasoning agent built on Azure AI Foundry with Azure AI Search.',
+      stack: ['Azure AI Foundry', 'Azure AI Search'], url: 'https://github.com/AryaBadugu'
+    },
+    {
+      id: 'healthguardian', name: 'HealthGuardian AI', category: 'ML',
+      subtitle: 'Disease risk prediction',
+      description: 'A Streamlit app comparing Logistic Regression, Random Forest and Gradient Boosting for disease risk prediction.',
+      stack: ['Logistic Regression', 'Random Forest', 'Gradient Boosting', 'Streamlit', 'Python'], url: 'https://github.com/AryaBadugu'
+    }
+  ],
+  experience: [
+    {
+      date: 'Oct–Nov 2026', role: 'Internship in Emerging Technologies (Agentic AI)',
+      organization: 'Edunet Foundation & AICTE',
+      detail: 'Built GrantScout in an IBM SkillsBuild program.'
+    },
+    {
+      date: 'Jul–Aug 2025', role: 'AI & Data Analytics Virtual Intern',
+      organization: 'AICTE, Shell India & Edunet Foundation',
+      detail: 'Worked on data cleaning, feature engineering and predictive modeling using real-world datasets.'
+    }
+  ],
+  skills: [
+    { name: 'Languages', items: ['Python'] },
+    { name: 'Data & ML', items: ['scikit-learn', 'Random Forest', 'XGBoost', 'LSTM', 'PyTorch', 'OpenCV', 'MediaPipe FaceMesh', 'SciPy', 'Logistic Regression', 'Gradient Boosting'] },
+    { name: 'GenAI & Agents', items: ['RAG', 'IBM Granite 4', 'watsonx.ai', 'LangChain', 'Groq', 'Gemini 2.5 Flash', 'MCP', 'Azure AI Foundry', 'Azure AI Search'] },
+    { name: 'Data Engineering', items: ['NiFi', 'Kafka', 'RabbitMQ', 'MongoDB', 'PySpark', 'ChromaDB', 'Docling'] },
+    { name: 'Tools & Cloud', items: ['FastAPI', 'Flask', 'Streamlit', 'Docker', 'React', 'Pydantic', 'PyAutoGUI', 'arXiv'] }
+  ],
+  achievements: [
+    { title: 'Second Prize', detail: 'Cognition Project Presentation Competition, SIES GST', date: 'Oct 2026' },
+    { title: 'Amazon ML Summer School', detail: 'Shortlisted', date: '2026' },
+    { title: 'Smart India Hackathon', detail: 'Shortlisted for the college round', date: '2026' },
+    { title: 'LT HackFest', detail: 'Shortlisted', date: '2026' },
+    { title: 'Oracle Certified Foundations Associate', detail: 'Agentic AI', date: '2026' },
+    { title: 'Microsoft Fabric Lakehouse', detail: 'CloudThat and NASSCOM', date: '2026' },
+    { title: 'AI Skills Passport', detail: 'EY and Microsoft', date: '2026' },
+    { title: 'NPTEL Mobile Virtual Reality and AI', detail: 'Elite · 94% · Top 2%', date: '' }
+  ]
+};
+if (typeof module !== 'undefined' && module.exports) module.exports = globalThis.PORTFOLIO_CONTENT;
