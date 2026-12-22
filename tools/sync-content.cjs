@@ -8,6 +8,7 @@ const escape = value => String(value).replace(/[&<>"']/g, char => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
 }[char]));
 const e = escape;
+const themeBootstrap = '<script>(function(){var t;try{t=localStorage.getItem("portfolio-theme")}catch(e){}if(t!=="light"&&t!=="dark"){t=window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"}document.documentElement.dataset.theme=t})()</script>';
 const iconPaths = {
   arrow: '<path d="M5 12h14m-6-6 6 6-6 6"/>',
   external: '<path d="M7 17 17 7M8 7h9v9"/>',
@@ -26,6 +27,9 @@ function icon(name) {
 function external(url, label, className = '') {
   return '<a class="' + className + '" href="' + e(url) + '" target="_blank" rel="noopener">' + label + '</a>';
 }
+function projectLinkLabel(project) {
+  return project.url === content.person.github ? 'GitHub profile' : 'Repository';
+}
 function resume(label, className = '') {
   return '<a class="' + className + '" href="' + e(content.person.resume) + '" download>' + label + '</a>';
 }
@@ -33,27 +37,28 @@ function chips(items, className = '') {
   return items.map(item => '<span class="chip ' + className + '">' + e(item) + '</span>').join('');
 }
 function skillData(items) { return e(items.join('|')); }
-function heading(number, kicker, title, description = '') {
-  return '<div class="section-heading" data-reveal><p class="section-kicker"><span>' + number + '</span> / ' + e(kicker) + '</p>' +
-    '<h2>' + e(title) + '</h2>' + (description ? '<p class="section-intro">' + e(description) + '</p>' : '') + '</div>';
+function heading(number, key) {
+  const section = content.sections[key];
+  return '<div class="section-heading" data-reveal><p class="section-kicker"><span>' + number + '</span> / ' + e(section.kicker) + '</p>' +
+    '<h2>' + e(section.title) + '</h2>' + (section.intro ? '<p class="section-intro">' + e(section.intro) + '</p>' : '') + '</div>';
 }
 function featured(p, index) {
   return '<article class="featured-row ' + (index % 2 ? 'reverse' : '') + '" id="' + e(p.id) + '" data-project data-skills="' + skillData(p.stack) + '" data-reveal>' +
-    '<div class="featured-art">' + featuredVisual(p.kind) + '</div><div class="featured-copy">' +
+    '<div class="featured-art">' + featuredVisual(p.kind, content.visualLabels) + '</div><div class="featured-copy">' +
     '<p class="project-index">0' + (index + 1) + ' / ' + e(p.category) + '</p><h3>' + e(p.name) + '</h3><p class="project-subtitle">' + e(p.subtitle) + '</p>' +
     '<dl class="project-facts"><div><dt>Problem</dt><dd>' + e(p.problem) + '</dd></div>' +
     '<div><dt>What I built</dt><dd>' + e(p.built) + '</dd></div><div><dt>Result</dt><dd>' + e(p.result) + '</dd></div></dl>' +
     '<div class="stack"><span class="stack-label">Stack</span><div class="chips">' + chips(p.stack.filter(s => s !== 'Python')) + '</div></div>' +
-    '<div class="project-links">' + external(p.url, 'GitHub profile ' + icon('external'), 'text-link') +
+    '<div class="project-links">' + external(p.url, projectLinkLabel(p) + ' ' + icon('external'), 'text-link') +
     (p.demo ? external(p.demo, 'Live demo ' + icon('external'), 'text-link') : '') + '</div></div></article>';
 }
 function card(p, index) {
-  return '<article class="project-card" data-project data-project-id="' + e(p.id) + '" data-category="' + e(p.category) + '" data-skills="' + skillData(p.stack) + '">' +
+  return '<article class="project-card" id="' + e(p.id) + '" data-project data-project-id="' + e(p.id) + '" data-category="' + e(p.category) + '" data-skills="' + skillData(p.stack) + '">' +
     '<div class="card-top"><span class="category">' + e(p.category) + '</span><span class="card-number">0' + (index + 1) + '</span></div>' +
     '<h3>' + e(p.name) + '</h3><p class="card-subtitle">' + e(p.subtitle) + '</p>' +
     '<div class="chips card-chips">' + chips(p.stack.filter(s => s !== 'Python')) + '</div>' +
     '<details class="project-fallback" data-project-details><summary>Project details ' + icon('arrow') + '</summary>' +
-    '<div class="fallback-content"><p>' + e(p.description) + '</p>' + external(p.url, 'GitHub profile ' + icon('external'), 'text-link') + '</div></details></article>';
+    '<div class="fallback-content"><p>' + e(p.description) + '</p>' + external(p.url, projectLinkLabel(p) + ' ' + icon('external'), 'text-link') + '</div></details></article>';
 }
 function nav() {
   return ['Work', 'Experience', 'Skills', 'About', 'Contact'].map(name =>
@@ -72,15 +77,15 @@ function page() {
   return [
     '<!doctype html>', '<html lang="en" data-theme="dark">', '<head>',
     '<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">',
-    '<script>(function(){var t;try{t=localStorage.getItem("portfolio-theme")}catch(e){}if(t!=="light"&&t!=="dark"){t=window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"}document.documentElement.dataset.theme=t})()</script>',
+    themeBootstrap,
     '<title>' + e(p.name) + ' | AI &amp; Data Science Portfolio</title>',
-    '<meta name="description" content="Arya Badugu’s portfolio of machine learning, data pipelines and agentic AI projects.">',
+    '<meta name="description" content="' + e(p.description) + '">',
     '<meta name="theme-color" content="#101713">',
     '<link rel="canonical" href="' + e(p.canonical) + '">',
     '<meta property="og:type" content="website"><meta property="og:title" content="' + e(p.name) + ' | AI &amp; Data Science Portfolio">',
-    '<meta property="og:description" content="Machine learning, data pipelines and agentic AI projects."><meta property="og:url" content="' + e(p.canonical) + '">',
+    '<meta property="og:description" content="' + e(p.socialDescription) + '"><meta property="og:url" content="' + e(p.canonical) + '">',
     '<meta name="twitter:card" content="summary"><meta name="twitter:title" content="' + e(p.name) + ' | AI &amp; Data Science Portfolio">',
-    '<meta name="twitter:description" content="Machine learning, data pipelines and agentic AI projects.">',
+    '<meta name="twitter:description" content="' + e(p.socialDescription) + '">',
     '<link rel="icon" type="image/svg+xml" href="assets/favicon.svg"><link rel="stylesheet" href="styles.css">',
     '<script type="application/ld+json">' + JSON.stringify({
       '@context': 'https://schema.org', '@type': 'Person', name: p.name,
@@ -102,28 +107,28 @@ function page() {
     '<p class="hero-tagline">' + e(p.tagline) + '</p><p class="hero-pitch">' + e(p.pitch) + '</p>',
     '<div class="hero-actions"><a class="button button-primary" href="#work">View Projects ' + icon('arrow') + '</a>',
     resume(icon('download') + ' Download Resume', 'button button-outline'), social, linkedin + '</div></div>',
-    '<div class="hero-art">' + hero() + '</div></div>',
+    '<div class="hero-art">' + hero(content.pipeline) + '</div></div>',
     '<div class="stats-strip" aria-label="Portfolio highlights">' + content.stats.map(s =>
       '<div class="stat"><strong>' + e(s.value) + '</strong><span>' + e(s.label) + '</span></div>').join('') + '</div></section>',
-    '<section class="section wrap" id="work">' + heading('01', 'Selected projects', 'Featured work', 'A closer look at streaming data, assistive ML and agentic RAG.') +
+    '<section class="section wrap" id="work">' + heading('01', 'work') +
     '<div class="featured-list">' + content.featured.map(featured).join('') + '</div></section>',
-    '<section class="section section-band" id="projects"><div class="wrap">' + heading('02', 'Project index', 'More projects') +
+    '<section class="section section-band" id="projects"><div class="wrap">' + heading('02', 'projects') +
     '<div class="filters" role="group" aria-label="Filter projects">' + ['All', 'ML', 'Data', 'GenAI'].map((f, i) =>
       '<button type="button" data-filter="' + f + '" aria-pressed="' + (i === 0) + '">' + f + '</button>').join('') + '</div>' +
     '<p class="sr-only" data-filter-status aria-live="polite"></p><div class="project-grid">' + content.projects.map(card).join('') + '</div></div></section>',
-    '<section class="section wrap" id="experience">' + heading('03', 'Career', 'Experience') +
+    '<section class="section wrap" id="experience">' + heading('03', 'experience') +
     '<div class="timeline">' + content.experience.map(x =>
       '<article class="timeline-item" data-reveal><p class="timeline-date">' + e(x.date) + '</p><div><h3>' + e(x.role) + '</h3><p class="organization">' + e(x.organization) + '</p><p>' + e(x.detail) + '</p></div></article>').join('') + '</div></section>',
-    '<section class="section section-band" id="skills"><div class="wrap">' + heading('04', 'Toolkit', 'Skills', 'Explore a skill to highlight the projects that use it.') +
+    '<section class="section section-band" id="skills"><div class="wrap">' + heading('04', 'skills') +
     '<div class="skills-grid">' + content.skills.map(group => '<div class="skill-group" data-reveal><h3>' + e(group.name) + '</h3><div class="chips">' +
       group.items.map(s => '<span class="chip skill-chip" data-skill="' + e(s) + '">' + e(s) + '</span>').join('') + '</div></div>').join('') + '</div></div></section>',
-    '<section class="section wrap" id="achievements">' + heading('05', 'Recognition', 'Achievements & certifications') +
+    '<section class="section wrap" id="achievements">' + heading('05', 'achievements') +
     '<div class="achievement-grid">' + content.achievements.map(a => '<article class="achievement-card" data-reveal><span class="achievement-date">' +
       e(a.date || 'NPTEL') + '</span><h3>' + e(a.title) + '</h3><p>' + e(a.detail) + '</p></article>').join('') + '</div></section>',
     '<section class="section section-band" id="about"><div class="wrap about-grid">' +
-    '<div>' + heading('06', 'Background', 'About me') + '</div><div class="about-copy" data-reveal><p>' + e(p.about) + '</p>' +
+    '<div>' + heading('06', 'about') + '</div><div class="about-copy" data-reveal><p>' + e(p.about) + '</p>' +
     '<div class="about-meta"><span>' + e(p.location) + '</span><span>' + e(p.education) + '</span></div></div></div></section>',
-    '<section class="section wrap contact-section" id="contact">' + heading('07', 'Get in touch', 'Contact') +
+    '<section class="section wrap contact-section" id="contact">' + heading('07', 'contact') +
     '<div class="contact-grid" data-reveal><div class="contact-email"><span class="stack-label">Email</span><div class="email-line">' + email + '</div><span class="copy-status" aria-live="polite"></span></div>' +
     '<div class="contact-links">' + linkedContact + external(p.github, 'GitHub ' + icon('external'), 'text-link') +
     resume('Download resume ' + icon('download'), 'text-link') + '</div></div></section></main>',
@@ -133,7 +138,7 @@ function page() {
   ].join('\n');
 }
 function notFound() {
-  return '<!doctype html>\n<html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">' +
+  return '<!doctype html>\n<html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">' + themeBootstrap +
     '<title>Page not found | ' + e(content.person.name) + '</title><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">' +
     '<link rel="stylesheet" href="/styles.css"></head><body><main class="wrap not-found"><p class="eyebrow"><span></span>404</p>' +
     '<h1>Page not found</h1><p>The page you requested is unavailable.</p><a class="button button-primary" href="/">Return to portfolio →</a></main></body></html>\n';

@@ -47,7 +47,7 @@
   --diagram-bg: #e4efdf;
   --diagram-grid: #c5d9c1;
   --diagram-node: #f3f9ec;
-  --diagram-stroke: #709770;
+  --diagram-stroke: #608363;
   --raw: #647568;
 }
 
@@ -212,7 +212,7 @@ h1, h2, .featured-copy h3, .project-card h3 { font-family: var(--serif); font-we
 .menu-toggle { display: none; }
 html:not(.js-ready) .theme-toggle { display: none; }
 
-.hero { padding-top: clamp(3.5rem, 6.2vw, 5.5rem); }
+.hero { padding-top: clamp(3.5rem, 5vw, 4.5rem); }
 .hero-grid {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
@@ -295,6 +295,7 @@ html:not(.js-ready) .theme-toggle { display: none; }
 .visual-rule { height: 1px; flex: 1; background: var(--diagram-stroke); opacity: 0.65; }
 .diagram { display: block; width: 100%; overflow: visible; }
 .hero-diagram { margin: 0.6rem 0 0; }
+.hero-diagram-compact { display: none; }
 .diagram-wire { fill: none; stroke: var(--diagram-stroke); stroke-width: 2; stroke-linecap: round; }
 .diagram-node { fill: var(--diagram-node); stroke: var(--diagram-stroke); stroke-width: 1.5; }
 .diagram-icon { stroke: var(--accent); }
@@ -306,7 +307,7 @@ html:not(.js-ready) .theme-toggle { display: none; }
 .stats-strip {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  margin-top: clamp(2.75rem, 4.3vw, 4rem);
+  margin-top: clamp(2.25rem, 3.2vw, 3rem);
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
 }
@@ -331,6 +332,9 @@ html:not(.js-ready) .theme-toggle { display: none; }
 .stat span { color: var(--muted); font-size: 0.88rem; font-weight: 550; }
 
 .section { padding-block: clamp(3.75rem, 6.3vw, 6rem); scroll-margin-top: 1rem; }
+#work.section { padding-top: clamp(3rem, 4.1vw, 4rem); }
+#work .section-heading { margin-bottom: 1.5rem; }
+#work .featured-row:first-child { padding-top: 1.75rem; }
 .section-band { background: var(--band); border-block: 1px solid var(--line); }
 .section-heading { margin-bottom: clamp(1.75rem, 3vw, 2.75rem); }
 .section-kicker { color: var(--subtle); }
@@ -342,6 +346,7 @@ html:not(.js-ready) .theme-toggle { display: none; }
 }
 .section-intro { margin-top: 0.6rem; color: var(--muted); font-size: 1.05rem; }
 .featured-list { border-top: 1px solid var(--line); }
+[data-project][id] { scroll-margin-top: 6rem; }
 .featured-row {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -475,6 +480,14 @@ html:not(.js-ready) .theme-toggle { display: none; }
 .skill-group h3 { margin-bottom: 0.85rem; }
 .skill-chip { min-height: 32px; }
 button.skill-chip:hover, button.skill-chip[aria-pressed="true"] { color: var(--accent); border-color: var(--accent); }
+.skill-results {
+  margin-top: 1rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.skill-result-links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.1rem; }
 [data-project].skill-match { outline: 2px solid var(--accent); outline-offset: 5px; }
 .achievement-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .achievement-date { color: var(--accent); }
@@ -587,6 +600,10 @@ body.dialog-open { overflow: hidden; }
   .hero-actions .button { padding-inline: 0.4rem; }
   .achievement-grid { grid-template-columns: 1fr; }
   .project-facts > div { grid-template-columns: 1fr; gap: 0.1rem; }
+}
+@media (max-width: 520px) {
+  .hero-diagram-wide { display: none; }
+  .hero-diagram-compact { display: block; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

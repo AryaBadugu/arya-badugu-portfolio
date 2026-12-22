@@ -5,7 +5,9 @@ globalThis.PORTFOLIO_CONTENT = {
     initials: 'AB',
     eyebrow: 'AI & Data Science student',
     tagline: 'ML, data pipelines and agentic AI',
-    pitch: 'I build data-driven systems that turn complex signals into useful decisions.',
+    pitch: 'I build data-driven systems for real-time fraud detection, assistive computing and grant discovery.',
+    description: 'Arya Badugu’s portfolio of machine learning, data pipelines and agentic AI projects.',
+    socialDescription: 'Machine learning, data pipelines and agentic AI projects.',
     location: 'Navi Mumbai, India',
     education: 'B.E. AI & Data Science, SIES Graduate School of Technology, 2024–2028',
     cgpa: '9.18',
@@ -17,9 +19,27 @@ globalThis.PORTFOLIO_CONTENT = {
     resume: 'assets/Arya_Badugu_Resume.pdf',
     canonical: 'https://aryabadugu.github.io/'
   },
+  sections: {
+    work: { kicker: 'Selected projects', title: 'Featured work', intro: 'A closer look at streaming data, assistive ML and agentic RAG.' },
+    projects: { kicker: 'Project index', title: 'More projects' },
+    experience: { kicker: 'Career', title: 'Experience' },
+    skills: { kicker: 'Toolkit', title: 'Skills', intro: 'Hover or select a skill to see the projects that use it.' },
+    achievements: { kicker: 'Recognition', title: 'Achievements & certifications' },
+    about: { kicker: 'Background', title: 'About me' },
+    contact: { kicker: 'Get in touch', title: 'Contact' }
+  },
+  pipeline: {
+    title: 'Data pipeline', meta: '4 stages', input: 'Input', output: 'Output',
+    stages: ['Ingest', 'Stream', 'Model', 'Serve']
+  },
+  visualLabels: {
+    architecture: { title: 'Stream architecture', caption: 'Architecture diagram', nodes: [['Ingest', 'NiFi'], ['Stream', 'Kafka'], ['Score', 'ML + rules'], ['Serve', 'FastAPI']] },
+    cursor: { title: 'Cursor smoothing', caption: 'Illustration', raw: 'Raw', smooth: 'Smoothed' },
+    grants: { title: 'Grant matching', caption: 'Flow diagram', nodes: ['Documents', 'Embeddings', 'Matches'] }
+  },
   stats: [
     { value: '9.18', label: 'CGPA' },
-    { value: '41', label: 'GrantScout tests' },
+    { value: '41', label: 'GrantScout automated tests' },
     { value: '60%+', label: 'Less cursor jitter' },
     { value: '2', label: 'Internships' }
   ],

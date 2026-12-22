@@ -129,7 +129,7 @@
     const chips = element('div', '', 'chips');
     project.stack.forEach(skill => chips.append(element('span', skill, 'chip')));
     fragment.append(chips);
-    const link = element('a', 'GitHub profile ↗', 'text-link');
+    const link = element('a', (project.url === content.person.github ? 'GitHub profile' : 'Repository') + ' ↗', 'text-link');
     link.href = project.url;
     link.target = '_blank';
     link.rel = 'noopener';
@@ -178,7 +178,11 @@
   }
 
   let pinnedSkill = '';
+  let shownSkill = '';
   const projects = Array.from(document.querySelectorAll('[data-project]'));
+  const skillResults = element('div', '', 'skill-results');
+  skillResults.hidden = true;
+  document.querySelector('.skills-grid').after(skillResults);
   const skillButtons = Array.from(document.querySelectorAll('[data-skill]')).map(span => {
     const button = element('button', span.textContent, span.className);
     button.type = 'button';
@@ -188,22 +192,46 @@
     return button;
   });
   function highlightSkill(skill) {
+    if (skill === shownSkill) return;
+    shownSkill = skill;
+    const matches = [];
     projects.forEach(project => {
-      const matches = skill && project.dataset.skills.split('|').includes(skill);
-      project.classList.toggle('skill-match', Boolean(matches));
+      const match = Boolean(skill && project.dataset.skills.split('|').includes(skill));
+      project.classList.toggle('skill-match', match);
+      if (match) matches.push(project);
     });
+    skillResults.replaceChildren();
+    skillResults.hidden = !skill;
+    if (!skill) return;
+    skillResults.append(element('p', 'Projects using ' + skill, 'stack-label'));
+    const links = element('div', '', 'skill-result-links');
+    matches.forEach(project => {
+      const link = element('a', project.querySelector('h3').textContent + ' ↑', 'text-link');
+      link.href = '#' + project.id;
+      link.addEventListener('click', () => {
+        if (project.hidden) document.querySelector('[data-filter="All"]').click();
+      });
+      links.append(link);
+    });
+    if (!matches.length) links.append(element('span', 'No matching projects listed.', 'muted'));
+    skillResults.append(links);
   }
   skillButtons.forEach(button => {
     const skill = button.dataset.skill;
     button.addEventListener('pointerenter', () => highlightSkill(skill));
     button.addEventListener('pointerleave', () => highlightSkill(pinnedSkill));
     button.addEventListener('focus', () => highlightSkill(skill));
-    button.addEventListener('blur', () => highlightSkill(pinnedSkill));
+    button.addEventListener('blur', event => {
+      if (!skillResults.contains(event.relatedTarget)) highlightSkill(pinnedSkill);
+    });
     button.addEventListener('click', () => {
       pinnedSkill = pinnedSkill === skill ? '' : skill;
       skillButtons.forEach(item => item.setAttribute('aria-pressed', String(item.dataset.skill === pinnedSkill)));
       highlightSkill(pinnedSkill);
     });
+  });
+  skillResults.addEventListener('focusout', event => {
+    if (!skillResults.contains(event.relatedTarget) && !skillButtons.includes(event.relatedTarget)) highlightSkill(pinnedSkill);
   });
 
   const copyButton = document.querySelector('[data-copy-email]');
@@ -241,7 +269,7 @@
       return;
     }
     if (!svg.classList.contains('motion-ready')) {
-      svg.querySelectorAll('animateMotion').forEach(motion => {
+      svg.querySelectorAll('animateMotion, .particle-fade').forEach(motion => {
         if (typeof motion.beginElementAt === 'function') motion.beginElementAt(Number(motion.dataset.delay || 0));
       });
       svg.classList.add('motion-ready');
