@@ -4,18 +4,18 @@ globalThis.PORTFOLIO_CONTENT = {
     name: 'Arya Badugu',
     initials: 'AB',
     eyebrow: 'AI & Data Science student',
-    tagline: 'ML, data pipelines and agentic AI',
-    pitch: 'I build data-driven systems for real-time fraud detection, assistive computing and grant discovery.',
+    tagline: 'Building reliable ML systems, data pipelines and agentic AI',
+    pitch: 'I design systems that validate their inputs, handle failure and can be tested: a real-time fraud detection pipeline, an eye-controlled mouse for people with paralysis, and an agentic RAG app that finds government grants for startups.',
     description: 'Arya Badugu’s portfolio of machine learning, data pipelines and agentic AI projects.',
     socialDescription: 'Machine learning, data pipelines and agentic AI projects.',
     location: 'Navi Mumbai, India',
     education: 'B.E. AI & Data Science, SIES Graduate School of Technology, 2024–2028',
-    cgpa: '9.18',
-    about: 'I’m an AI & Data Science student at SIES Graduate School of Technology in Navi Mumbai, India. I’m pursuing a B.E. from 2024 to 2028 with a CGPA of 9.18. My work spans machine learning, data pipelines and agentic AI.',
+    cgpa: '9.3',
+    about: 'I’m an AI & Data Science student at SIES Graduate School of Technology in Navi Mumbai, India. I’m pursuing a B.E. from 2024 to 2028 with a CGPA of 9.3. My work spans machine learning, data pipelines and agentic AI.',
     github: 'https://github.com/AryaBadugu',
     // TODO: Add the contact email and LinkedIn profile URL when available.
-    email: '',
-    linkedin: '',
+    email: 'aryabadugu@gmail.com',
+    linkedin: 'https://linkedin.com/in/arya-badugu',
     resume: 'assets/Arya_Badugu_Resume.pdf',
     canonical: 'https://aryabadugu.github.io/'
   },
@@ -37,17 +37,31 @@ globalThis.PORTFOLIO_CONTENT = {
     cursor: { title: 'Cursor smoothing', caption: 'Illustration', raw: 'Raw', smooth: 'Smoothed' },
     grants: { title: 'Grant matching', caption: 'Flow diagram', nodes: ['Documents', 'Embeddings', 'Matches'] }
   },
+  landing: {
+    availability: 'Open to internships, 2027',
+    pipelineCaption: 'Pipeline from NexusGuard',
+    technologies: ['NiFi', 'Kafka', 'XGBoost / LSTM', 'FastAPI'],
+    recognition: [
+      { icon: '✧', label: 'Oracle Certified: Agentic AI Foundations Associate' },
+      { icon: '☆', label: 'Second Prize: Cognition Project Presentation 2026' },
+      { icon: '◇', label: 'Shortlisted: Amazon ML Summer School 2026' },
+      { icon: '▧', label: 'Microsoft Fabric Lakehouse certified' }
+    ],
+    previewTitle: 'Selected work',
+    explore: 'Explore',
+    tech: ['Python', 'SQL', 'PyTorch', 'scikit-learn', 'PySpark', 'Kafka', 'FastAPI', 'Docker', 'LangChain', 'Azure']
+  },
   stats: [
-    { value: '9.18', label: 'CGPA' },
-    { value: '41', label: 'GrantScout automated tests' },
-    { value: '60%+', label: 'Less cursor jitter' },
-    { value: '2', label: 'Internships' }
+    { value: '9.3', label: 'CGPA' },
+    { value: '9', label: 'Projects built' },
+    { value: '2', label: 'Internships' },
+    { value: '4', label: 'Credentials' }
   ],
   // TODO: Replace each GitHub profile link with a verified project repository URL.
   featured: [
     {
       id: 'nexusguard', name: 'NexusGuard', kind: 'architecture',
-      category: 'Data', subtitle: 'Real-time fraud detection pipeline',
+      category: 'Data', subtitle: 'Real-time fraud detection pipeline', previewStack: ['NiFi', 'Kafka', 'XGBoost'],
       problem: 'Continuous transaction streams need a consistent way to score potential fraud.',
       built: 'A streaming pipeline with rules, Random Forest, XGBoost and LSTM scoring. A replay harness evaluates synthetic data.',
       result: 'Precision, recall and F1 reporting, backed by 40+ pytest tests.',
@@ -56,21 +70,21 @@ globalThis.PORTFOLIO_CONTENT = {
     },
     {
       id: 'neurocursor', name: 'NeuroCursor', kind: 'cursor',
-      category: 'ML', subtitle: 'Webcam-based eye-controlled mouse',
+      category: 'ML', subtitle: 'Webcam-based eye-controlled mouse', previewStack: ['OpenCV', 'MediaPipe FaceMesh', 'SciPy'],
       problem: 'People with paralysis can need a hands-free way to control a computer.',
       built: 'A webcam-only mouse with 25-point RBF Thin Plate Spline calibration, a 6-state Kalman filter and EAR blink detection.',
       result: 'Cursor jitter reduced by over 60% at 30 fps.',
       stack: ['OpenCV', 'MediaPipe FaceMesh', 'SciPy', 'PyAutoGUI', 'Python'],
-      url: 'https://github.com/AryaBadugu'
+      url: 'https://github.com/AryaBadugu/Neuro-Cursor'
     },
     {
       id: 'grantscout', name: 'GrantScout', kind: 'grants',
-      category: 'GenAI', subtitle: 'Agentic RAG for Indian startup grants',
+      category: 'GenAI', subtitle: 'Agentic RAG for Indian startup grants', previewStack: ['IBM Granite 4', 'Docling', 'ChromaDB'],
       problem: 'Indian startups need to find government grants that match their eligibility and needs.',
       built: 'An agentic RAG app that processes grant documents and uses hybrid matching to recommend relevant opportunities.',
       result: '41 passing automated tests.',
       stack: ['IBM Granite 4', 'watsonx.ai', 'Docling', 'ChromaDB', 'Pydantic', 'Streamlit', 'Python', 'RAG'],
-      url: 'https://github.com/AryaBadugu', demo: 'https://grant-scout.streamlit.app'
+      url: 'https://github.com/AryaBadugu/GrantScout', demo: 'https://grant-scout.streamlit.app'
     }
   ],
   projects: [
@@ -78,7 +92,7 @@ globalThis.PORTFOLIO_CONTENT = {
       id: 'quakespark', name: 'QuakeSpark', category: 'Data',
       subtitle: 'Earthquake data analysis with PySpark',
       description: 'Analyzed about 10,000 live USGS earthquake records with PySpark, tuned shuffle partitions from 200 to 4 and exposed a Flask API.',
-      stack: ['PySpark', 'Flask', 'Python'], url: 'https://github.com/AryaBadugu'
+      stack: ['PySpark', 'Flask', 'Python'], url: 'https://github.com/AryaBadugu/QuakeSpark'
     },
     {
       id: 'regwatchx', name: 'RegWatchX', category: 'GenAI',
@@ -102,13 +116,13 @@ globalThis.PORTFOLIO_CONTENT = {
       id: 'careercompass', name: 'CareerCompass AI', category: 'GenAI',
       subtitle: 'Reasoning agent on Azure',
       description: 'A reasoning agent built on Azure AI Foundry with Azure AI Search.',
-      stack: ['Azure AI Foundry', 'Azure AI Search'], url: 'https://github.com/AryaBadugu'
+      stack: ['Azure AI Foundry', 'Azure AI Search'], url: 'https://github.com/AryaBadugu/careercompass-ai'
     },
     {
       id: 'healthguardian', name: 'HealthGuardian AI', category: 'ML',
       subtitle: 'Disease risk prediction',
       description: 'A Streamlit app comparing Logistic Regression, Random Forest and Gradient Boosting for disease risk prediction.',
-      stack: ['Logistic Regression', 'Random Forest', 'Gradient Boosting', 'Streamlit', 'Python'], url: 'https://github.com/AryaBadugu'
+      stack: ['Logistic Regression', 'Random Forest', 'Gradient Boosting', 'Streamlit', 'Python'], url: 'https://github.com/AryaBadugu/HealthGuardian-AI'
     }
   ],
   experience: [
